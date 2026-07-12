@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Portfolio Preview</title>
+<style>
+:root{ --blue:#1e73ff; --light:#f4f7fb; --card:#ffffff; --muted:#6b7280; --radius:10px; }
+body{margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eef4ff,#fafbfd);color:#111}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--blue);color:#fff}
+.nav .brand{font-weight:700}
+.nav .actions a{color:#fff;margin-left:12px;text-decoration:none;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,0.08)}
+.container{max-width:980px;margin:30px auto;padding:20px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(16,24,40,0.06);padding:24px;margin-bottom:20px}
+.center{text-align:center}
+.huge-title{font-size:28px;margin:0;color:var(--blue);font-weight:700}
+.subtitle{color:var(--muted);margin-top:8px}
+.section{margin-bottom:20px}
+.section h2{border-bottom:2px solid #e6eefc;padding-bottom:4px;margin-bottom:12px;color:#1e73ff}
+.skill-pill{display:inline-block;padding:6px 10px;border-radius:20px;border:1px solid #ddd;margin:3px;background:#f4f7fb}
+a{color:var(--blue);text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav class='nav'>
+  <div class='brand'>Portfolio Builder</div>
+  <div class='actions'>
+    <a href='index.html'>Home</a>
+    <a href='step1.html'>Edit Steps</a>
+    <a href='#' onclick='clearAll()'>Clear</a>
+    <a href='#' onclick='downloadPortfolio()'>Download</a>
+  </div>
+</nav>
+
+<div class="container" id="preview-container"></div>
+
+<script>
+const storageKey = "portfolio_builder_data_v1";
+
+function loadData() {
+  const raw = localStorage.getItem(storageKey);
+  return raw ? JSON.parse(raw) : {};
+}
+
+function clearAll() {
+  localStorage.removeItem(storageKey);
+  localStorage.removeItem("preview_payload");
+  location.href = "index.html";
+}
+
+function downloadPortfolio() {
+  const html = document.getElementById('preview-container').innerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'portfolio.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function safe(x){ return x ? x : ""; }
+
+function generatePreviewHTML(payload) {
+  const p = payload;
+  const personal = p.step1 || {};
+  const experiences = (p.step2 && p.step2.experiences) || [];
+  const education = (p.step3 && p.step3.education) || [];
+  const skills = (p.step4 && p.step4.skills) || [];
+  const projects = (p.step5 && p.step5.projects) || [];
+
+  let html = '';
+
+  // Personal Info
+  html += '<div class="card center">';
+  html += `<h1 class="huge-title">${safe(personal.fullName)}</h1>`;
+  html += `<p>${safe(personal.professionalSummary)}</p>`;
+  html += `<p>Email: ${safe(personal.email)} | Phone: ${safe(personal.phone)}</p>`;
+  html += `<p>Location: ${safe(personal.location)} | Website: ${safe(personal.website)}</p>`;
+  html += `<p>LinkedIn: <a href="${safe(personal.linkedin)}" target="_blank">${safe(personal.linkedin)}</a> | GitHub: <a href="${safe(personal.github)}" target="_blank">${safe(personal.github)}</a></p>`;
+  html += '</div>';
+
+  // Work Experience
+  html += '<div class="card section"><h2>Experience</h2>';
+  experiences.forEach(e => {
+    html += `<div><strong>${safe(e.position)}</strong> — ${safe(e.company)}</div>`;
+    html += `<div>${safe(e.startDate)} to ${safe(e.endDate)}</div>`;
+    html += `<div>${safe(e.description)}</div><br>`;
+  });
+  html += '</div>';
+
+  // Education
+  html += '<div class="card section"><h2>Education</h2>';
+  education.forEach(ed => {
+    html += `<div><strong>${safe(ed.degree)}</strong>, ${safe(ed.institution)}</div>`;
+    html += `<div>${safe(ed.fieldOfStudy)} — GPA: ${safe(ed.gpa)}</div>`;
+    html += `<div>${safe(ed.startDate)} to ${safe(ed.endDate)}</div><br>`;
+  });
+  html += '</div>';
+
+  // Skills
+  html += '<div class="card section"><h2>Skills</h2>';
+  skills.forEach(s => {
+    html += `<span class="skill-pill">${safe(s.skillName)} (${safe(s.category)})</span>`;
+  });
+  html += '</div>';
+
+  // Projects
+  html += '<div class="card section"><h2>Projects</h2>';
+  projects.forEach(pj => {
+    html += `<div><strong>${safe(pj.projectName)}</strong></div>`;
+    html += `<div>${safe(pj.description)}</div>`;
+    html += `<div>Tech: ${safe(pj.technologies)} — <a href="${safe(pj.live)}" target="_blank">Live</a> — <a href="${safe(pj.github)}" target="_blank">GitHub</a></div><br>`;
+  });
+  html += '</div>';
+
+  return html;
+}
+
+// Render
+document.addEventListener("DOMContentLoaded", () => {
+  const data = loadData();
+  const container = document.getElementById('preview-container');
+  container.innerHTML = generatePreviewHTML(data);
+});
+</script>
+
+</body>
+</html>

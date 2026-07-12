@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Sign up - Portfolio Builder</title>
+<style>
+:root{ --blue:#1e73ff; --light:#f4f7fb; --card:#ffffff; --muted:#6b7280; --radius:10px; }
+body{margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eef4ff, #fafbfd); color:#111}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--blue);color:#fff}
+.nav .brand{font-weight:700}
+.nav .actions a{color:#fff;margin-left:12px;text-decoration:none;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,0.08)}
+.container{max-width:980px;margin:30px auto;padding:20px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(16,24,40,0.06);padding:24px}
+.center{text-align:center}
+.huge-title{font-size:28px;margin:0;color:var(--blue);font-weight:700}
+.subtitle{color:var(--muted);margin-top:8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;border:none;cursor:pointer}
+.progress-wrap{height:12px;background:#e6eefc;border-radius:8px;overflow:hidden;margin-bottom:18px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#2aa0ff);transition:width .3s}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;margin-bottom:12px}
+label{font-size:13px;color:#374151;margin-bottom:6px}
+input,textarea,select{padding:10px;border:1px solid #e6edf7;border-radius:8px;font-size:14px}
+textarea{min-height:100px;resize:vertical}
+.form-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.small-muted{font-size:13px;color:var(--muted)}
+.list-container .list-item{padding:12px;border:1px solid #eef2ff;border-radius:8px;margin-bottom:10px;background:#fff}
+.add-btn{display:block;width:100%;text-align:center;padding:10px;border:1px dashed #dbeafe;border-radius:8px;background:#fbfdff;cursor:pointer}
+.right-align{display:flex;justify-content:flex-end;gap:8px}
+.top-right{position:absolute;right:18px;top:18px}
+.login-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.small-link{font-size:13px;color:var(--blue);text-decoration:none}
+.preview-top{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-bottom:12px}
+@media(max-width:800px){.form-grid{grid-template-columns:1fr}.login-grid{grid-template-columns:1fr}.top-right{position:static;margin-top:10px}}
+</style>
+</head>
+<body>
+<nav class='nav'>
+  <div class='brand'>Portfolio Builder</div>
+  <div class='actions'>
+    <a href='index.html'>Home</a>
+    <a href='login.html'>Login</a>
+    <a href='signup.html'>Sign up</a>
+    <a href='#' onclick='clearAll()'>Clear</a>
+  </div>
+</nav>
+<div class='container'>
+
+<div class="card" style="max-width:720px;margin:0 auto">
+  <h2 style="margin-top:0">Create your account</h2>
+  <form id="signup-form" onsubmit="
+event.preventDefault();
+
+const f = new FormData(event.target);
+
+const password = f.get('password');
+const confirm = f.get('confirm');
+
+if(password !== confirm){
+    alert('Passwords do not match');
+    return;
+}
+
+const user = {
+    fullName: f.get('fullName'),
+    username: f.get('username'),
+    email: f.get('email'),
+    password: password,
+    phone: f.get('phone'),
+    dob: f.get('dob'),
+    gender: f.get('gender')
+};
+
+const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+if(users[user.email]){
+    alert('Email already registered');
+    return;
+}
+
+users[user.email] = user;
+
+localStorage.setItem('users', JSON.stringify(users));
+
+alert('Account created successfully! Please login.');
+
+location.href='login.html';
+">
+    <div class="form-grid">
+      <div class="field"><label>Full Name</label><input name="fullName" placeholder="John Doe" required></div>
+      <div class="field"><label>Username</label><input name="username" placeholder="Choose a username" required></div>
+      <div class="field"><label>Email</label><input name="email" placeholder="example@email.com" type="email" required></div>
+      <div class="field"><label>Password</label><input name="password" placeholder="Create a password" type="password" required></div>
+      <div class="field"><label>Confirm Password</label><input name="confirm" placeholder="Re-enter password" type="password" required></div>
+      <div class="field"><label>Phone</label><input name="phone" placeholder="+1 555 123 4567"></div>
+      <div class="field"><label>Date of Birth</label><input name="dob" placeholder="dd-mm-yyyy"></div>
+      <div class="field"><label>Gender</label><select name="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn" type="submit">Create Account</button></div>
+    <p class="small-muted" style="margin-top:12px">Already registered? <a href="login.html" class="small-link">Log In</a></p>
+  </form>
+</div>
+
+</div>
+<script src='script.js'></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Step 1 - Personal Information</title>
+  <style>
+    :root{ --blue:#1e73ff; --light:#f4f7fb; --card:#ffffff; --muted:#6b7280; --radius:10px; }
+    body{margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eef4ff,#fafbfd); color:#111}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--blue);color:#fff}
+    .nav .brand{font-weight:700}
+    .nav .actions a{color:#fff;margin-left:12px;text-decoration:none;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,0.08)}
+    .container{max-width:980px;margin:30px auto;padding:20px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(16,24,40,0.06);padding:24px}
+    .center{text-align:center}
+    .btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;border:none;cursor:pointer}
+    .progress-wrap{height:12px;background:#e6eefc;border-radius:8px;overflow:hidden;margin-bottom:18px}
+    .progress-bar{height:100%;width:20%;background:linear-gradient(90deg,var(--blue),#2aa0ff);transition:width .3s}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;margin-bottom:12px}
+    label{font-size:13px;color:#374151;margin-bottom:6px}
+    input,textarea,select{padding:10px;border:1px solid #e6edf7;border-radius:8px;font-size:14px}
+    textarea{min-height:100px;resize:vertical}
+    .form-footer{display:flex;justify-content:flex-end;margin-top:14px}
+    .small-muted{font-size:13px;color:var(--muted)}
+    @media(max-width:800px){.form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body data-load-step="1">
+  <nav class="nav">
+    <div class="brand">Portfolio Builder</div>
+    <div class="actions">
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign up</a>
+      <a href="#" onclick="clearAll()">Clear</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <div class="preview-top" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="small-muted">Step 1 of 5</div>
+        <button class="btn" type="button" onclick="location.href='preview.html'">Preview</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"></div>
+      </div>
+
+      <h2 class="center">Personal Information</h2>
+      <p class="center small-muted">Let's start with your basic information and professional summary</p>
+
+      <form id="step-form">
+        <div class="form-grid" style="margin-top:10px">
+          <div class="field"><label>Full name</label><input name="fullName" placeholder="Enter your full name"></div>
+          <div class="field"><label>Email</label><input name="email" placeholder="john@example.com" type="email"></div>
+          <div class="field"><label>Phone</label><input name="phone" placeholder="+123456789"></div>
+          <div class="field"><label>Location</label><input name="location" placeholder="New York, NY"></div>
+          <div class="field"><label>Website</label><input name="website" placeholder="https://yourwebsite.com"></div>
+          <div class="field"><label>LinkedIn</label><input name="linkedin" placeholder="https://linkedin.com/in/username"></div>
+          <div class="field" style="grid-column:1/3"><label>GitHub</label><input name="github" placeholder="https://github.com/username"></div>
+          <div class="field" style="grid-column:1/3"><label>Professional Summary</label>
+            <textarea name="professionalSummary" placeholder="A brief summary about yourself"></textarea>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn" onclick="saveStep(1); goTo('step2.html');">Next</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
